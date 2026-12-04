@@ -1,5 +1,3 @@
-"""Komut satırı giriş noktası (`python -m kutuphane`)."""
-
 import argparse
 import sys
 from datetime import date
