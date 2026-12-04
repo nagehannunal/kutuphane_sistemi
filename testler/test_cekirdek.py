@@ -1,5 +1,3 @@
-"""Çekirdek hesaplamalar, arama ve bozuk CSV satırları için pytest testleri."""
-
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
@@ -19,8 +17,8 @@ from kutuphane.veri import VeriHatasi, oduncleri_yukle
 @pytest.mark.parametrize(
     ("alis", "bugun", "beklenen_gun"),
     [
-        (date(2026, 11, 25), date(2026, 12, 4), 0),   # 9 gün geçti (limit 14)
-        (date(2026, 11, 20), date(2026, 12, 4), 0),   # Tam 14 gün geçti
+        (date(2026, 11, 25), date(2026, 12, 4), 0),   # 9 gün geçti 
+        (date(2026, 11, 20), date(2026, 12, 4), 0),   #14 gün geçti
         (date(2026, 11, 17), date(2026, 12, 4), 3),   # 17 gün -> 3 gün gecikme
     ],
 )
