@@ -1,5 +1,3 @@
-"""CSV dosyalarını okuyan, doğrulayan ve bozuk satırları temizleyen katman."""
-
 import csv
 from dataclasses import dataclass
 from datetime import date
