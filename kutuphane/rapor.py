@@ -1,5 +1,3 @@
-"""Konsol ve JSON rapor üretim fonksiyonlarını içerir."""
-
 import json
 from datetime import date
 from decimal import Decimal
