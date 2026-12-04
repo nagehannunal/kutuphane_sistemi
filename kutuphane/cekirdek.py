@@ -1,5 +1,3 @@
-"""Gecikme, ceza ve arama gibi saf iş mantığı fonksiyonlarını içerir."""
-
 from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
 
@@ -10,11 +8,7 @@ GUNLUK_CEZA = Decimal("2.50")
 KURS_BIRIMI = Decimal("0.01")
 
 
-def gecikme_gunu_hesapla(
-    alis_tarihi: date,
-    bugun: date,
-    gun_limiti: int = GUN_LIMITI,
-) -> int:
+def gecikme_gunu_hesapla(alis_tarihi: date,bugun: date,gun_limiti: int = GUN_LIMITI) -> int:
     """Alış tarihinden itibaren limit aşımı gün sayısını döndürür."""
     if gun_limiti < 0:
         raise ValueError("Gün limiti negatif olamaz.")
@@ -22,10 +16,7 @@ def gecikme_gunu_hesapla(
     return max(0, gecen_gun - gun_limiti)
 
 
-def ceza_hesapla(
-    gecikme_gunu: int,
-    gunluk_ceza: Decimal = GUNLUK_CEZA,
-) -> Decimal:
+def ceza_hesapla(gecikme_gunu: int,gunluk_ceza: Decimal = GUNLUK_CEZA,) -> Decimal:
     """Gecikme gününe karşılık gelen TL ceza tutarını 2 ondalık basamakla döndürür."""
     if gecikme_gunu < 0:
         raise ValueError("Gecikme günü negatif olamaz.")
@@ -35,13 +26,7 @@ def ceza_hesapla(
     return ham_tutar.quantize(KURS_BIRIMI, rounding=ROUND_HALF_UP)
 
 
-def uye_ceza_hesapla(
-    uye_id: str,
-    oduncler: list[Odunc],
-    bugun: date,
-    gun_limiti: int = GUN_LIMITI,
-    gunluk_ceza: Decimal = GUNLUK_CEZA,
-) -> Decimal:
+def uye_ceza_hesapla(uye_id: str,oduncler: list[Odunc],bugun: date,gun_limiti: int = GUN_LIMITI,gunluk_ceza: Decimal = GUNLUK_CEZA,) -> Decimal:
     """Belirli bir üyenin iade edilmemiş ödünçleri için toplam cezayı hesaplar."""
     toplam = Decimal("0.00")
     for odunc in oduncler:
@@ -51,14 +36,7 @@ def uye_ceza_hesapla(
     return toplam.quantize(KURS_BIRIMI, rounding=ROUND_HALF_UP)
 
 
-def geciken_oduncleri_bul(
-    oduncler: list[Odunc],
-    uyeler: dict[str, Uye],
-    kitaplar: dict[str, Kitap],
-    bugun: date,
-    gun_limiti: int = GUN_LIMITI,
-    gunluk_ceza: Decimal = GUNLUK_CEZA,
-) -> list[dict[str, object]]:
+def geciken_oduncleri_bul(oduncler: list[Odunc],uyeler: dict[str, Uye],kitaplar: dict[str, Kitap],bugun: date, gun_limiti: int = GUN_LIMITI,gunluk_ceza: Decimal = GUNLUK_CEZA,) -> list[dict[str, object]]:
     """İade edilmemiş ve süresi geçmiş ödünç kayıtlarını detaylarıyla döndürür."""
     kayitlar: list[dict[str, object]] = []
     for odunc in oduncler:
